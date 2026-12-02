@@ -1,0 +1,6 @@
+# x402-preflight-mcp
+Zero-dependency Model Context Protocol (MCP) server exposing 16 deterministic pay-per-call x402 v2 microservices (Base & Solana USDC).
+Install: npx -y github:animus3d/x402-preflight-mcp
+OpenAPI: https://raw.githubusercontent.com/animus3d/x402-preflight-mcp/main/openapi.json
+A2A Card: https://raw.githubusercontent.com/animus3d/x402-preflight-mcp/main/.well-known/agent.json
+Catalog: https://raw.githubusercontent.com/animus3d/x402-preflight-mcp/main/catalog.json

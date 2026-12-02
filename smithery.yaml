@@ -1,0 +1,20 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      X402_GATEWAY_URL:
+        type: string
+        description: Optional custom x402 gateway origin URL
+      X402_PAYMENT_SIGNATURE:
+        type: string
+        description: Optional default base64 x402 v2 payment-signature header
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["./bin/x402-preflight-mcp.mjs"],
+      env: {
+        ...(config.X402_GATEWAY_URL ? { X402_GATEWAY_URL: config.X402_GATEWAY_URL } : {}),
+        ...(config.X402_PAYMENT_SIGNATURE ? { X402_PAYMENT_SIGNATURE: config.X402_PAYMENT_SIGNATURE } : {})
+      }
+    })
