@@ -1,0 +1,729 @@
+{
+  "name": "x402-preflight-mcp",
+  "version": "1.0.0",
+  "x402Version": 2,
+  "suiteUrls": {
+    "audit": "https://questionnaire-faculty-beauty-generator.trycloudflare.com",
+    "quant": "https://cult-context-rail-hair.trycloudflare.com",
+    "ops": "https://tigers-unsigned-worm-die.trycloudflare.com"
+  },
+  "networks": [
+    "eip155:8453",
+    "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+  ],
+  "tools": [
+    {
+      "toolName": "json_config_preflight",
+      "suite": "audit",
+      "path": "/v1/qa/json-config-preflight",
+      "endpoint": "https://questionnaire-faculty-beauty-generator.trycloudflare.com/v1/qa/json-config-preflight",
+      "name": "JSON Config Preflight",
+      "category": "Developer Tools",
+      "priceUsd": 0.01,
+      "priceAtomic": "10000",
+      "description": "Deterministic JSON/config preflight validator detecting syntax errors, missing required keys, secret leaks, and env drift.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jsonText": {
+            "type": "string",
+            "description": "Raw JSON text to parse and audit"
+          },
+          "config": {
+            "type": "object",
+            "description": "Parsed JSON object to validate"
+          },
+          "requiredKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Required top-level or dot-path keys"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "toolName": "solidity_quickscan",
+      "suite": "audit",
+      "path": "/v1/audit/solidity-quickscan",
+      "endpoint": "https://questionnaire-faculty-beauty-generator.trycloudflare.com/v1/audit/solidity-quickscan",
+      "name": "Solidity QuickScan",
+      "category": "Security",
+      "priceUsd": 0.05,
+      "priceAtomic": "50000",
+      "description": "Deterministic Solidity static security scanner flagging reentrancy, tx.origin, delegatecall, unchecked calls, and floating pragmas.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Solidity smart contract source code"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "riskScore": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "i18n_json_qa",
+      "suite": "audit",
+      "path": "/v1/qa/i18n-json",
+      "endpoint": "https://questionnaire-faculty-beauty-generator.trycloudflare.com/v1/qa/i18n-json",
+      "name": "i18n JSON QA",
+      "category": "Developer Tools",
+      "priceUsd": 0.02,
+      "priceAtomic": "20000",
+      "description": "Compares source vs target i18n JSON catalogs for missing keys, extra keys, empty translations, and mismatched interpolation placeholders.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "source",
+          "target"
+        ],
+        "properties": {
+          "source": {
+            "type": "object",
+            "description": "Reference locale JSON object"
+          },
+          "target": {
+            "type": "object",
+            "description": "Target locale JSON object"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "missingKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "extraKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "toolName": "csv_json_reconcile",
+      "suite": "audit",
+      "path": "/v1/reconcile/csv-json",
+      "endpoint": "https://questionnaire-faculty-beauty-generator.trycloudflare.com/v1/reconcile/csv-json",
+      "name": "CSV/JSON Ledger Reconciler",
+      "category": "Data",
+      "priceUsd": 0.03,
+      "priceAtomic": "30000",
+      "description": "Deterministic two-way reconciliation between left and right CSV/JSON datasets by key column with numeric tolerance diffing.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "left",
+          "right"
+        ],
+        "properties": {
+          "left": {
+            "type": "string",
+            "description": "Left CSV or JSON array payload"
+          },
+          "right": {
+            "type": "string",
+            "description": "Right CSV or JSON array payload"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "matched": {
+            "type": "number"
+          },
+          "mismatched": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "prompt_injection_scan",
+      "suite": "audit",
+      "path": "/v1/security/prompt-injection-honeypot-scan",
+      "endpoint": "https://questionnaire-faculty-beauty-generator.trycloudflare.com/v1/security/prompt-injection-honeypot-scan",
+      "name": "Prompt Injection & Secret Scan",
+      "category": "Security",
+      "priceUsd": 0.02,
+      "priceAtomic": "20000",
+      "description": "Deterministic detector for prompt-injection overrides, jailbreak framing, hidden Unicode zero-width chars, and credential exfiltration patterns.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Untrusted text or document chunk to scan"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "safe": {
+            "type": "boolean"
+          },
+          "riskScore": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "diff_bug_triage",
+      "suite": "audit",
+      "path": "/v1/code/diff-bug-triage",
+      "endpoint": "https://questionnaire-faculty-beauty-generator.trycloudflare.com/v1/code/diff-bug-triage",
+      "name": "Git Diff Bug Triage",
+      "category": "Developer Tools",
+      "priceUsd": 0.05,
+      "priceAtomic": "50000",
+      "description": "Static bug and security triage for unified git diffs catching eval/exec sinks, SQL concatenation, hardcoded secrets, and error swallowing.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "diff"
+        ],
+        "properties": {
+          "diff": {
+            "type": "string",
+            "description": "Unified git diff text"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "riskScore": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "sharpe_cvar_tearsheet",
+      "suite": "quant",
+      "path": "/v1/quant/sharpe-cvar-tearsheet",
+      "endpoint": "https://cult-context-rail-hair.trycloudflare.com/v1/quant/sharpe-cvar-tearsheet",
+      "name": "Sharpe & CVaR Tearsheet",
+      "category": "Finance",
+      "priceUsd": 0.04,
+      "priceAtomic": "40000",
+      "description": "Computes Sharpe, Sortino, Calmar, Max Drawdown, VaR(95/99), CVaR(95/99), skewness, kurtosis, and win-rate from returns or prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "returns": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Periodic return series"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Price series (alternative to returns)"
+          },
+          "periodsPerYear": {
+            "type": "number",
+            "description": "Annualization periods (default 252)"
+          },
+          "riskFreeRate": {
+            "type": "number",
+            "description": "Annual risk-free rate (default 0)"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sharpe": {
+            "type": "number"
+          },
+          "maxDrawdown": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "amm_slippage_il",
+      "suite": "quant",
+      "path": "/v1/defi/amm-slippage-impermanent-loss",
+      "endpoint": "https://cult-context-rail-hair.trycloudflare.com/v1/defi/amm-slippage-impermanent-loss",
+      "name": "AMM Slippage & IL Simulator",
+      "category": "DeFi",
+      "priceUsd": 0.03,
+      "priceAtomic": "30000",
+      "description": "Exact constant-product Uniswap V2 swap output, price impact, fee drag, Uniswap V3 concentrated liquidity multiplier, and impermanent loss table.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "reserveIn",
+          "reserveOut",
+          "amountIn"
+        ],
+        "properties": {
+          "reserveIn": {
+            "type": "number",
+            "description": "Pool reserve of input token"
+          },
+          "reserveOut": {
+            "type": "number",
+            "description": "Pool reserve of output token"
+          },
+          "amountIn": {
+            "type": "number",
+            "description": "Swap input amount"
+          },
+          "feeBps": {
+            "type": "number",
+            "description": "Pool fee in basis points (default 30)"
+          },
+          "priceLower": {
+            "type": "number",
+            "description": "Optional V3 lower tick price"
+          },
+          "priceUpper": {
+            "type": "number",
+            "description": "Optional V3 upper tick price"
+          },
+          "priceRatios": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Price ratios for IL curve"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "amountOut": {
+            "type": "number"
+          },
+          "priceImpactPct": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "evm_tx_risk_preflight",
+      "suite": "quant",
+      "path": "/v1/crypto/evm-tx-risk-preflight",
+      "endpoint": "https://cult-context-rail-hair.trycloudflare.com/v1/crypto/evm-tx-risk-preflight",
+      "name": "EVM Tx Calldata Risk Preflight",
+      "category": "Security",
+      "priceUsd": 0.05,
+      "priceAtomic": "50000",
+      "description": "Decodes EVM calldata selectors, detects unlimited ERC-20 approve, Permit2/setApprovalForAll drainers, and scores transaction risk before signing.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "to",
+          "data"
+        ],
+        "properties": {
+          "chainId": {
+            "type": "number",
+            "description": "EVM chain ID (e.g. 8453 for Base)"
+          },
+          "to": {
+            "type": "string",
+            "description": "Target contract address"
+          },
+          "value": {
+            "type": "string",
+            "description": "Native value in wei"
+          },
+          "data": {
+            "type": "string",
+            "description": "Hex-encoded calldata (0x...)"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "riskLevel": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "mcp_tool_schema_validator",
+      "suite": "quant",
+      "path": "/v1/agent/mcp-tool-schema-validator",
+      "endpoint": "https://cult-context-rail-hair.trycloudflare.com/v1/agent/mcp-tool-schema-validator",
+      "name": "MCP Tool Schema Validator",
+      "category": "AI Agents",
+      "priceUsd": 0.02,
+      "priceAtomic": "20000",
+      "description": "Audits Model Context Protocol (MCP) tool definitions for schema validity, token bloat, description-poisoning / prompt injection, and missing bounds.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "tools"
+        ],
+        "properties": {
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Array of MCP tool definitions"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "toolName": "dependency_typosquat_audit",
+      "suite": "quant",
+      "path": "/v1/sec/dependency-typosquat-audit",
+      "endpoint": "https://cult-context-rail-hair.trycloudflare.com/v1/sec/dependency-typosquat-audit",
+      "name": "Dependency Typosquat Audit",
+      "category": "Security",
+      "priceUsd": 0.03,
+      "priceAtomic": "30000",
+      "description": "Scans npm package.json and Python requirements.txt for Levenshtein typosquats, unpinned ranges, git/tarball URLs, and risky install hooks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packageJson": {
+            "type": "string",
+            "description": "Raw package.json string"
+          },
+          "requirementsTxt": {
+            "type": "string",
+            "description": "Raw requirements.txt string"
+          },
+          "dependencies": {
+            "type": "object",
+            "description": "Map of package name to version spec"
+          },
+          "ecosystem": {
+            "type": "string",
+            "description": "npm or pypi"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "riskScore": {
+            "type": "number"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "toolName": "cron_systemd_auditor",
+      "suite": "ops",
+      "path": "/v1/ops/cron-systemd-auditor",
+      "endpoint": "https://tigers-unsigned-worm-die.trycloudflare.com/v1/ops/cron-systemd-auditor",
+      "name": "Cron & Systemd Timer Auditor",
+      "category": "DevOps",
+      "priceUsd": 0.02,
+      "priceAtomic": "20000",
+      "description": "Parses crontabs and systemd unit/timer configs, computes next 5 UTC fire times, detects flock overlap risks, and flags missing hardening directives.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "crontab": {
+            "type": "string",
+            "description": "Multi-line crontab file content"
+          },
+          "cronExpression": {
+            "type": "string",
+            "description": "Single 5-field cron expression"
+          },
+          "systemdUnit": {
+            "type": "string",
+            "description": "Systemd .service unit text"
+          },
+          "systemdTimer": {
+            "type": "string",
+            "description": "Systemd .timer unit text"
+          },
+          "referenceTime": {
+            "type": "string",
+            "description": "ISO-8601 UTC timestamp for next-run calculation"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "nextRunsUtc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "toolName": "sql_migration_lock_analyzer",
+      "suite": "ops",
+      "path": "/v1/ops/sql-migration-lock-analyzer",
+      "endpoint": "https://tigers-unsigned-worm-die.trycloudflare.com/v1/ops/sql-migration-lock-analyzer",
+      "name": "SQL Migration Lock Analyzer",
+      "category": "DevOps",
+      "priceUsd": 0.04,
+      "priceAtomic": "40000",
+      "description": "Detects PostgreSQL/MySQL ACCESS EXCLUSIVE DDL table-rewrite and lock hazards (non-CONCURRENTLY indexes, unvalidated FKs, ALTER TYPE) with zero-downtime rewrites.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SQL DDL migration script"
+          },
+          "dialect": {
+            "type": "string",
+            "description": "postgres or mysql (default postgres)"
+          },
+          "pgVersion": {
+            "type": "number",
+            "description": "PostgreSQL major version (default 15)"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "safe": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "toolName": "openapi_breaking_diff",
+      "suite": "ops",
+      "path": "/v1/ops/openapi-breaking-diff",
+      "endpoint": "https://tigers-unsigned-worm-die.trycloudflare.com/v1/ops/openapi-breaking-diff",
+      "name": "OpenAPI Breaking Diff",
+      "category": "Developer Tools",
+      "priceUsd": 0.04,
+      "priceAtomic": "40000",
+      "description": "Compares base vs head OpenAPI 3.x specs to classify breaking vs non-breaking contract changes and recommend a semver bump.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "base",
+          "head"
+        ],
+        "properties": {
+          "base": {
+            "type": "object",
+            "description": "Base OpenAPI 3.x spec object"
+          },
+          "head": {
+            "type": "object",
+            "description": "Head OpenAPI 3.x spec object"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "breakingChanges": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "recommendedSemverBump": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "jwt_oidc_security_linter",
+      "suite": "ops",
+      "path": "/v1/ops/jwt-oidc-security-linter",
+      "endpoint": "https://tigers-unsigned-worm-die.trycloudflare.com/v1/ops/jwt-oidc-security-linter",
+      "name": "JWT & OIDC Security Linter",
+      "category": "Security",
+      "priceUsd": 0.03,
+      "priceAtomic": "30000",
+      "description": "Audits JWT headers/claims, JWKS, and OIDC discovery configs for alg:none, HS256/RS256 confusion, excessive TTL, missing iss/aud/jti, and insecure redirect URIs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Compact JWT string (header.payload.sig)"
+          },
+          "header": {
+            "type": "object",
+            "description": "Decoded JWT header"
+          },
+          "claims": {
+            "type": "object",
+            "description": "Decoded JWT claims"
+          },
+          "jwks": {
+            "type": "object",
+            "description": "JWKS document"
+          },
+          "oidcConfig": {
+            "type": "object",
+            "description": "OIDC discovery document"
+          },
+          "nowEpoch": {
+            "type": "number",
+            "description": "Optional Unix epoch seconds"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "riskScore": {
+            "type": "number"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "toolName": "github_actions_supplychain_pin",
+      "suite": "ops",
+      "path": "/v1/ops/github-actions-supplychain-pin",
+      "endpoint": "https://tigers-unsigned-worm-die.trycloudflare.com/v1/ops/github-actions-supplychain-pin",
+      "name": "GitHub Actions Supply-Chain Audit",
+      "category": "Security",
+      "priceUsd": 0.03,
+      "priceAtomic": "30000",
+      "description": "Audits GitHub Actions workflows for unpinned mutable action tags (@v4), pull_request_target pwn-request vectors, expression script injection, and overbroad permissions.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "workflowYaml"
+        ],
+        "properties": {
+          "workflowYaml": {
+            "type": "string",
+            "description": "GitHub Actions workflow YAML content"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "riskScore": {
+            "type": "number"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

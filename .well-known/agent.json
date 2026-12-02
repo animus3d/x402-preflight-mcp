@@ -1,0 +1,172 @@
+{
+  "name": "x402 Preflight Audit, Quant & Ops Gateway",
+  "description": "16 deterministic pay-per-call x402 v2 microservices for autonomous agents (Base & Solana USDC).",
+  "url": "https://github.com/animus3d/x402-preflight-mcp",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "qa-json-config-preflight",
+      "name": "JSON Config Preflight",
+      "description": "Deterministic JSON/config preflight validator detecting syntax errors, missing required keys, secret leaks, and env drift.",
+      "tags": [
+        "developer tools",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "audit-solidity-quickscan",
+      "name": "Solidity QuickScan",
+      "description": "Deterministic Solidity static security scanner flagging reentrancy, tx.origin, delegatecall, unchecked calls, and floating pragmas.",
+      "tags": [
+        "security",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "qa-i18n-json",
+      "name": "i18n JSON QA",
+      "description": "Compares source vs target i18n JSON catalogs for missing keys, extra keys, empty translations, and mismatched interpolation placeholders.",
+      "tags": [
+        "developer tools",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "reconcile-csv-json",
+      "name": "CSV/JSON Ledger Reconciler",
+      "description": "Deterministic two-way reconciliation between left and right CSV/JSON datasets by key column with numeric tolerance diffing.",
+      "tags": [
+        "data",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "security-prompt-injection-honeypot-scan",
+      "name": "Prompt Injection & Secret Scan",
+      "description": "Deterministic detector for prompt-injection overrides, jailbreak framing, hidden Unicode zero-width chars, and credential exfiltration patterns.",
+      "tags": [
+        "security",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "code-diff-bug-triage",
+      "name": "Git Diff Bug Triage",
+      "description": "Static bug and security triage for unified git diffs catching eval/exec sinks, SQL concatenation, hardcoded secrets, and error swallowing.",
+      "tags": [
+        "developer tools",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "quant-sharpe-cvar-tearsheet",
+      "name": "Sharpe & CVaR Tearsheet",
+      "description": "Computes Sharpe, Sortino, Calmar, Max Drawdown, VaR(95/99), CVaR(95/99), skewness, kurtosis, and win-rate from returns or prices.",
+      "tags": [
+        "finance",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "defi-amm-slippage-impermanent-loss",
+      "name": "AMM Slippage & IL Simulator",
+      "description": "Exact constant-product Uniswap V2 swap output, price impact, fee drag, Uniswap V3 concentrated liquidity multiplier, and impermanent loss table.",
+      "tags": [
+        "defi",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "crypto-evm-tx-risk-preflight",
+      "name": "EVM Tx Calldata Risk Preflight",
+      "description": "Decodes EVM calldata selectors, detects unlimited ERC-20 approve, Permit2/setApprovalForAll drainers, and scores transaction risk before signing.",
+      "tags": [
+        "security",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "agent-mcp-tool-schema-validator",
+      "name": "MCP Tool Schema Validator",
+      "description": "Audits Model Context Protocol (MCP) tool definitions for schema validity, token bloat, description-poisoning / prompt injection, and missing bounds.",
+      "tags": [
+        "ai agents",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "sec-dependency-typosquat-audit",
+      "name": "Dependency Typosquat Audit",
+      "description": "Scans npm package.json and Python requirements.txt for Levenshtein typosquats, unpinned ranges, git/tarball URLs, and risky install hooks.",
+      "tags": [
+        "security",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "ops-cron-systemd-auditor",
+      "name": "Cron & Systemd Timer Auditor",
+      "description": "Parses crontabs and systemd unit/timer configs, computes next 5 UTC fire times, detects flock overlap risks, and flags missing hardening directives.",
+      "tags": [
+        "devops",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "ops-sql-migration-lock-analyzer",
+      "name": "SQL Migration Lock Analyzer",
+      "description": "Detects PostgreSQL/MySQL ACCESS EXCLUSIVE DDL table-rewrite and lock hazards (non-CONCURRENTLY indexes, unvalidated FKs, ALTER TYPE) with zero-downtime rewrites.",
+      "tags": [
+        "devops",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "ops-openapi-breaking-diff",
+      "name": "OpenAPI Breaking Diff",
+      "description": "Compares base vs head OpenAPI 3.x specs to classify breaking vs non-breaking contract changes and recommend a semver bump.",
+      "tags": [
+        "developer tools",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "ops-jwt-oidc-security-linter",
+      "name": "JWT & OIDC Security Linter",
+      "description": "Audits JWT headers/claims, JWKS, and OIDC discovery configs for alg:none, HS256/RS256 confusion, excessive TTL, missing iss/aud/jti, and insecure redirect URIs.",
+      "tags": [
+        "security",
+        "x402",
+        "usdc"
+      ]
+    },
+    {
+      "id": "ops-github-actions-supplychain-pin",
+      "name": "GitHub Actions Supply-Chain Audit",
+      "description": "Audits GitHub Actions workflows for unpinned mutable action tags (@v4), pull_request_target pwn-request vectors, expression script injection, and overbroad permissions.",
+      "tags": [
+        "security",
+        "x402",
+        "usdc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "x402-preflight-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server wrapping 16 deterministic pay-per-call x402 v2 microservices (Base & Solana USDC) for Solidity/code security audits, DeFi/quant analytics, EVM tx preflight, and DevOps/supply-chain checks.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "x402-preflight-mcp": "./bin/x402-preflight-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/x402-preflight-mcp.mjs",
+    "test": "node --test ./test/mcp.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "usdc",
+    "base",
+    "solana",
+    "security-audit",
+    "solidity",
+    "defi",
+    "quant",
+    "devops",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/animus3d/x402-preflight-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
