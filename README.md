@@ -56,6 +56,15 @@ npx -y github:animus3d/x402-preflight-mcp
 - **A2A Agent Card**: [`.well-known/agent.json`](./.well-known/agent.json)
 - **Catalog**: [`catalog.json`](./catalog.json)
 
+## Glama MCP Server Listing
+
+View this server on [Glama MCP Servers](https://glama.ai/mcp/servers/@animus3d/x402-preflight-mcp) to:
+
+- browse all 16 deterministic security, quant, and DevOps tools and inspect quality scores
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![x402-preflight-mcp MCP server](https://glama.ai/mcp/servers/@animus3d/x402-preflight-mcp/badge)](https://glama.ai/mcp/servers/@animus3d/x402-preflight-mcp)
+
 ## License
 
 MIT
